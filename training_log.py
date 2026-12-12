@@ -27,3 +27,13 @@ class GymSession(Session):
     def summary(self):
         base = super().summary()
         return base + f" | {self.squat}, {self.rdl}"
+
+
+class RunSession(Session):
+    def __init__(self, date, duration, distance_km):
+        super().__init__(date, duration, "run")
+        self.distance_km = distance_km
+
+    def summary(self):
+        base = super().summary()
+        return base + f" | {self.distance_km} km "
