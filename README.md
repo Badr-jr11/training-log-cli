@@ -13,7 +13,7 @@ A simple Python command-line app to log my football, gym and running sessions.
 ```bash
 python main.py
 ```
-
+## 📌 Example output
 
 ```
 2026-12-07 | run | 35 min
