@@ -1,4 +1,6 @@
 from exceptions import InvalidSessionError
+
+
 class Session:
     def __init__(self, date: str, duration: int, session_type: str) -> None:
         if not date:
