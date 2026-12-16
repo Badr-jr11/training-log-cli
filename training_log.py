@@ -1,3 +1,4 @@
+import json
 from exceptions import InvalidSessionError
 
 
@@ -14,6 +15,9 @@ class Session:
     def summary(self) -> str:
         return f"{self.date} | {self.session_type} | {self.duration} min"
 
+    def to_dict(self) -> dict:
+        return vars(self).copy()
+    
 
 class FootballSession(Session):
     def __init__(self, date: str, duration: int, goals: int, distance_km: float) -> None:
@@ -44,3 +48,37 @@ class RunSession(Session):
     def summary(self) -> str:
         base = super().summary()
         return base + f" | {self.distance_km} km"
+
+
+SESSION_CLASSES = {
+    "football": FootballSession,
+    "gym": GymSession,
+    "run": RunSession,
+}
+
+
+class TrainingLog:
+    def __init__(self, filename: str = "training_data.json") -> None:
+        self.filename = filename
+        self.sessions: list[Session] = []
+        self.load()
+
+    def add_session(self, session: Session) -> None:
+        self.sessions.append(session)
+        self.save()
+
+    def save(self) -> None:
+        data = [s.to_dict() for s in self.sessions]
+        with open(self.filename, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+
+    def load(self) -> None:
+        try:
+            with open(self.filename, encoding="utf-8") as f:
+                data = json.load(f)
+        except FileNotFoundError:
+            return
+        for item in data:
+            session_type = item.pop("session_type")
+            self.sessions.append(SESSION_CLASSES[session_type](**item))
+    
